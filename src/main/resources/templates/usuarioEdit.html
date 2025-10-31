@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editar Usuario</title>
+</head>
+<body>
+    <h1>Editar Usuario</h1>
+
+    <form th:action="@{'/usuarios/editar/' + ${usuario.id}}" method="post">
+        <fieldset>
+            <legend>Datos Personales</legend>
+            <label>Nombre:</label>
+            <input type="text" name="nombre" th:value="${persona.nombre}" required><br>
+            <label>Apellidos:</label>
+            <input type="text" name="apellidos" th:value="${persona.apellidos}" required><br>
+            <label>DNI:</label>
+            <input type="text" name="dni" th:value="${persona.dni}" required><br>
+            <label>Fecha Nacimiento:</label>
+            <input type="date" name="fechaNacimiento" th:value="${persona.fechaNacimiento}" required><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Datos de Usuario</legend>
+            <label>Correo:</label>
+            <input type="email" name="correo" th:value="${usuario.correo}" required><br>
+            <label>Contraseña:</label>
+            <input type="password" name="contrasena" th:value="${usuario.contrasena}" required><br>
+            <label>Rol:</label>
+            <select name="rolId" required>
+                <option th:each="rol : ${roles}"
+                        th:value="${rol.id}"
+                        th:text="${rol.rol}"
+                        th:selected="${rol.id == usuario.rol.id}">
+                </option>
+            </select>
+        </fieldset>
+
+        <button type="submit">Actualizar</button>
+    </form>
+    <a th:href="@{/usuarios}">Volver</a>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Productos</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+
+	<!-- NAVBAR -->
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+	  <a class="navbar-brand" href="#">Productos</a>
+	  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+	          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+	    <span class="navbar-toggler-icon"></span>
+	  </button>
+	  <div class="collapse navbar-collapse" id="navbarNav">
+	    <ul class="navbar-nav">
+	      <li class="nav-item active">
+	        <a class="nav-link" href="#">Inicio <span class="sr-only">(current)</span></a>
+	      </li>
+	      <li class="nav-item">
+	        <a class="nav-link" href="/producto/productos">Productos</a>
+	      </li>
+	      <li class="nav-item">
+	        <a class="nav-link" href="#">Categorias</a>
+	      </li>
+		  <li class="nav-item">
+  	        <a class="nav-link" href="#">Proveedor</a>
+  	      </li>
+	    </ul>
+	  </div>
+	</nav>
+
+    <div class="container mt-5">
+        <h1 class="mt-5">Registro de Producto</h1>
+
+        <form action="/producto/producto/registrar" method="post" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="nombre">Nombre del producto</label>
+                <input type="text" class="form-control" id="nombre" name="nombre"
+                       placeholder="Ingrese nombre del producto" required>
+            </div>
+
+            <div class="form-group">
+                <label for="precio">Precio del producto</label>
+                <input step="0.01" type="number" class="form-control" id="precio" name="precio"
+                       placeholder="Ingrese el precio del producto" required>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock del producto</label>
+                <input type="number" class="form-control" id="stock" name="stock"
+                       placeholder="Ingrese el stock de producto" required>
+            </div>
+			
+			<div class="form-group">
+		        <label for="imagen">Imagen del producto</label>
+		        <input type="file" class="form-control" id="imagen" name="imagen" accept="image/*">
+		    </div>
+
+            <div class="form-group">
+                <label for="idCategoria">Categoria</label>
+                <select class="form-control" id="idCategoria" name="idCategoria" required>
+                    <option value="">Seleccione una Categoria</option>
+                    <option th:each="categoria : ${categorias}"
+                            th:value="${categoria.id}"
+                            th:text="${categoria.nombre}"></option>
+                </select>
+            </div>
+			
+			<div class="form-group">
+                <label for="idProveedor">Proveedor</label>
+                <select class="form-control" id="idProveedor" name="idProveedor" required>
+                    <option value="">Seleccione un Proveedor</option>
+                    <option th:each="proveedor : ${proveedores}"
+                            th:value="${proveedor.id}"
+                            th:text="${proveedor.nombre}"></option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Registrar Producto</button>
+            <a href="/producto/productos" class="btn btn-secondary ml-2">Cancelar</a>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
